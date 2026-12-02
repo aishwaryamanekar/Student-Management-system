@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Management System</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: white;
+    background: #101827;
+}
+
+/* BACKGROUND IMAGE */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+
+    background-image:
+        linear-gradient(
+            rgba(12, 20, 35, 0.76),
+            rgba(12, 20, 35, 0.85)
+        ),
+        url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1920");
+
+    background-size: cover;
+    background-position: center;
+    filter: saturate(65%);
+    transform: scale(1.04);
+}
+
+/* MATTE TEXTURE EFFECT */
+
+.background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(255,255,255,0.08),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(255,255,255,0.06),
+            transparent 35%
+        );
+
+    backdrop-filter: blur(3px);
+}
+
+/* FLOATING BACKGROUND IMAGES */
+
+.floating-image {
+    position: fixed;
+    width: 230px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 25px;
+    opacity: 0.17;
+    filter: grayscale(35%) blur(1px);
+    z-index: -2;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    animation: float 7s ease-in-out infinite;
+}
+
+.student-img {
+    left: 4%;
+    top: 15%;
+    transform: rotate(-8deg);
+}
+
+.book-img {
+    right: 4%;
+    bottom: 10%;
+    transform: rotate(8deg);
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -18px;
+    }
+}
+
+/* NAVBAR */
+
+nav {
+    width: 100%;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #7dd3fc;
+}
+
+.nav-tag {
+    color: #d1d5db;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* MAIN CONTENT */
+
+.container {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.main-card {
+    width: 850px;
+    max-width: 100%;
+    padding: 65px 40px;
+    text-align: center;
+
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 30px;
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,0.35),
+        inset 0 1px 1px rgba(255,255,255,0.15);
+
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.small-heading {
+    color: #7dd3fc;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+h1 span {
+    color: #7dd3fc;
+}
+
+.description {
+    color: #d1d5db;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+/* LOGIN BUTTONS */
+
+.login-options {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.login-box {
+    width: 230px;
+    padding: 25px 20px;
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.18);
+
+    transition: 0.35s ease;
+}
+
+.login-box:hover {
+    transform: translateY(-10px);
+    background: rgba(255,255,255,0.18);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+.login-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.login-box h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.login-box p {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.login-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 13px;
+    text-decoration: none;
+    color: #0f172a;
+    background: #7dd3fc;
+    font-weight: 700;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: white;
+    transform: scale(1.03);
+}
+
+.admin-btn {
+    background: #c4b5fd;
+}
+
+.admin-btn:hover {
+    background: white;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 768px) {
+
+    nav {
+        padding: 20px;
+    }
+
+    .nav-tag {
+        display: none;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .main-card {
+        padding: 45px 20px;
+    }
+
+    .login-options {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .login-box {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .floating-image {
+        width: 130px;
+        height: 170px;
+        opacity: 0.10;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="background"></div>
+
+<img
+    class="floating-image student-img"
+    src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600"
+    alt="Students studying"
+>
+
+<img
+    class="floating-image book-img"
+    src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600"
+    alt="Library books"
+>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        Edu<span>Manage</span>
+    </div>
+
+    <div class="nav-tag">
+        STUDENT MANAGEMENT SYSTEM
+    </div>
+
+</nav>
+
+<!-- MAIN SECTION -->
+
+<div class="container">
+
+    <div class="main-card">
+
+        <div class="small-heading">
+            Welcome to EduManage
+        </div>
+
+        <h1>
+            Manage Your <span>Academic Journey</span>
+        </h1>
+
+        <p class="description">
+            A smarter platform to manage student information,
+            academic records and administrative activities.
+            Login to continue to your dashboard.
+        </p>
+
+        <div class="login-options">
+
+            <!-- STUDENT LOGIN -->
+
+            <div class="login-box">
+
+                <div class="login-icon">🎓</div>
+
+                <h3>Student Portal</h3>
+
+                <p>
+                    Access your profile and academic information.
+                </p>
+
+                <a href="student-login.html" class="login-btn">
+                    Student Login →
+                </a>
+
+            </div>
+
+            <!-- ADMIN LOGIN -->
+
+            <div class="login-box">
+
+                <div class="login-icon">👨‍💼</div>
+
+                <h3>Admin Portal</h3>
+
+                <p>
+                    Manage students and academic records.
+                </p>
+
+                <a href="admin-login.html" class="login-btn admin-btn">
+                    Admin Login →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 EduManage | Student Management System
+</footer>
+
+</body>
+</html>
